@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'org.beryx.jlink' version '3.0.1'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'FxApp'
+}
+
+// Use existing `src` folder instead of Gradle's default structure
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+    }
+}
+
+javafx {
+    version = '23'
+    modules = [ 'javafx.controls', 'javafx.graphics' ]
+}
+
+// Ensure UTF-8
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// JLink packaging to create a self-contained runtime image
+jlink {
+    imageName = 'expense-tracker'
+    launcher {
+        name = 'expense-tracker'
+    }
+    // strip debug for smaller image
+    options = ['--strip-debug', '--no-header-files', '--no-man-pages']
+}
+
+
